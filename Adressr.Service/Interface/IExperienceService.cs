@@ -9,5 +9,7 @@ namespace Adressr.Service.Interface
         Task<List<ExperienceResponse>> GetExperiencesForManager(int userId, CancellationToken cancellationToken);
 
         Task<ExperienceResponse> AddExperienceAsync(int userId, CreateExperienceRequest request);
+
+        Task UpdateExperiencePrivacy(int userId, int experienceId, ExperiencePublicityRequest request);
     }
 }

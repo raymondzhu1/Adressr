@@ -13,9 +13,9 @@ namespace Adressr.Library.Models
         [Required]
         public required string Description { get; set; }
 
-        public DateTime StartDate { get; set; }
+        public DateOnly StartDate { get; set; }
 
-        public DateTime? EndDate { get; set; }
+        public DateOnly? EndDate { get; set; }
 
         public List<SkillRequest> Skills { get; set; } = [];
 
@@ -41,6 +41,16 @@ namespace Adressr.Library.Models
             if(Tasks.Count > requestTaskSubmissionLimit || Tasks.Any(task => task.SubTasks.Count > requestSubTaskSubmissionLimit))
             {
                 yield return new ValidationResult("Too many tasks submitted in one request.", [nameof(Tasks)]);
+            }
+
+            if(Skills.Count > 40)
+            {
+                yield return new ValidationResult("Too many skills in a single request.", [nameof(Skills)]);
+            }
+
+            if(Skills.Select(skill => skill.Name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() != Skills.Count)
+            {
+                yield return new ValidationResult("You had a duplicate skill, please enter a skill only once.", [nameof(Skills)]);
             }
         }
     }

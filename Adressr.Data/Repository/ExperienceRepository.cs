@@ -1,6 +1,5 @@
 ﻿using Adressr.Data.Model;
 using Adressr.Data.Repository.Interface;
-using Adressr.Library.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Adressr.Data.Repository
@@ -19,6 +18,18 @@ namespace Adressr.Data.Repository
             _context.Experiences.Add(experience);
             await _context.SaveChangesAsync();
             return;
+        }
+
+        public async Task<Experience?> GetAuthorizedNoTrack(int userId, int experienceId)
+        {
+            Experience? experience = await _context.Experiences.AsNoTracking().FirstOrDefaultAsync(exp => exp.ExperienceID == experienceId && exp.Profile.UserID == userId);
+            return experience;
+        }
+
+        public async Task<Experience?> GetExperienceAuthorizedAsync(int userId, int experienceId)
+        {
+            Experience? experience = await _context.Experiences.FirstOrDefaultAsync(exp => exp.ExperienceID == experienceId && exp.Profile.UserID == userId);
+            return experience;
         }
 
         public Task<List<Experience>> GetExportedByProfileIdAsync(int profileId, CancellationToken cancellationToken)
@@ -53,20 +64,6 @@ namespace Adressr.Data.Repository
             queriedResult.EndDate = experience.EndDate;
 
             return queriedResult;  
-        }
-
-        public async Task<Experience?> UpdatePublicityAsync(ExperiencePublicityRequest request)
-        {
-            Experience? experience = await _context.Experiences.FirstOrDefaultAsync(exp => exp.ExperienceID == request.ExperienceID);
-            if (experience == null)
-            {
-                return null;
-            }
-
-            experience.IsExported = request.IsExported;
-
-            await _context.SaveChangesAsync();
-            return experience;
         }
     }
 }

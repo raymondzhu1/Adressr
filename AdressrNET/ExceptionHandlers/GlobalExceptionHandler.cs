@@ -19,7 +19,7 @@ namespace AdressrNET.ExceptionHandlers
             await context.Response.WriteAsJsonAsync(new ProblemDetails
             {
                 Status = StatusCodes.Status500InternalServerError,
-                Title = "An unexcepted error has occured. AHHHHHHHHHHHHHHHHHH!"
+                Title = "An unexpected error has occured. AHHHHHHHHHHHHHHHHHH!"
             }, cancellationToken);
 
             return true;

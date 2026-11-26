@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { get } from "../client";
 import { useAuth } from "./AuthContext";
 
@@ -18,5 +18,15 @@ export function usePublicGet<T>(path: string | null) {
         queryKey: ["public", path],
         queryFn: ({ signal }) => get<T>(path!, undefined, signal),
         enabled: path !== null
+    });
+}
+
+export function useAuthorizedMutation<TVariables, TResult = unknown>(sendMethod: (variables: TVariables, token: string) => Promise<TResult>, invalidatePaths: string[]) {
+    const { token } = useAuth();
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: (variables: TVariables) => sendMethod(variables, token!),
+        onSuccess: () => Promise.all(invalidatePaths.map((path) => queryClient.invalidateQueries({ queryKey: ["authorized", path] })))
     });
 }

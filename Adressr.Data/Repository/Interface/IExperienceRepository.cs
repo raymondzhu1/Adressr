@@ -66,14 +66,31 @@ namespace Adressr.Data.Repository.Interface
         Task<Experience?> UpdateGeneralAsync(Experience experience);
 
         /// <summary>
-        /// Updates the Experience's publicity on your profile.
+        /// Gets the experience and tracks it.
         /// </summary>
-        /// <param name="request">
-        /// Custom DTO for an experience's publicity request. Contains the ID of the experience to change and whether or not to export to the associated user's profile.
+        /// <param name="experienceId">
+        /// Experience ID for the experience entry we need to update.
+        /// </param>
+        /// <param name="userId">
+        /// The user ID for the user trying to request an update.
         /// </param>
         /// <returns>
         /// The updated experience entry to be updated in the database. Returns null if no corresponding experience exists.
         /// </returns>
-        Task<Experience?> UpdatePublicityAsync(ExperiencePublicityRequest request);
+        Task<Experience?> GetExperienceAuthorizedAsync(int userId, int experienceId);
+
+        /// <summary>
+        /// Gets the experience and does not track it.
+        /// </summary>
+        /// <param name="experienceId">
+        /// Experience ID for the experience entry we need to update.
+        /// </param>
+        /// <param name="userId">
+        /// The user ID for the user trying to request an update.
+        /// </param>
+        /// <returns>
+        /// The experience entry from the database with no tracking attached. Returns null if no corresponding experience exists.
+        /// </returns>
+        Task<Experience?> GetAuthorizedNoTrack(int userId, int experienceId);
     }
 }

@@ -12,9 +12,9 @@ namespace Adressr.Data.Model
 
         public required string Description { get; set; }
 
-        public DateTime StartDate { get; set; }
+        public DateOnly StartDate { get; set; }
 
-        public DateTime? EndDate { get; set; }
+        public DateOnly? EndDate { get; set; }
 
         public bool IsExported { get; set; } //Flag for if this experience is exported from career manager to profile. Make false by default plz.
 

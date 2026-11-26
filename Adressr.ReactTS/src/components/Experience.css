@@ -39,11 +39,19 @@
 
 .experience-list {
     display: grid;
+    grid-template-columns: repeat(1, minmax(16rem, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
+
+/* .experience-item {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 30rem;
+} */
 
 .experience {
     --area-bg: var(--panel);/*var(--ground);*/
@@ -59,7 +67,18 @@
     background: var(--area-bg);
     color: var(--area-text);
     border: 1px solid var(--border);
+    /* overflow: hidden; */
 }
+
+/* .experience-fade {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    bottom: 0;
+    left: 0;
+    height: 5rem;
+    padding-bottom: 0.2rem;
+} */
 
 .experience--deep {
     /* Do something with deep here. This is a placeholder for actual theme changes for the experience panel. */
@@ -122,6 +141,23 @@
     overflow-wrap: anywhere;
 }
 
+.status-line {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 0.75rem;
+    /* cursor: pointer; */
+}
+
+.status-line input:focus-visible + .mark {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.task-area__footer {
+    margin: 0.75rem 0 0 1.75rem;
+}
+
 .subtasks {
     display: grid;
     gap: 0.5rem;
@@ -147,6 +183,7 @@
     margin-top: 0.25rem;
     border: 1px solid var(--area-muted);
     border-radius: 50%;
+    cursor: pointer;
 }
 
 .mark--done {
@@ -166,8 +203,40 @@
     transform: rotate(-45deg);
 }
 
+.mark.mark--disabled {
+    cursor: default;
+}
+
 .experience__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.mark--notoggle {
+    opacity: 0.65;
+}
+
+@media (min-width: 60rem) {
+    .experience-list {
+        grid-template-columns: repeat(2, minmax(16rem, 1fr));
+    }
+}
+
+@media (min-width: 80rem) {
+    .experience-list {
+        grid-template-columns: repeat(3, minmax(16rem, 1fr));
+    }
+}
+
+@media (min-width: 100rem) {
+    .experience-list {
+        grid-template-columns: repeat(4, minmax(16rem, 1fr));
+    }
+}
+
+@media (min-width: 120rem) {
+    .experience-list {
+        grid-template-columns: repeat(5, minmax(16rem, 1fr));
+    }
 }

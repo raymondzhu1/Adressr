@@ -29,7 +29,14 @@ namespace AdressrNET.Controllers
         public async Task<ActionResult<ExperienceResponse>> AddExperience(CreateExperienceRequest request)
         {
             ExperienceResponse response = await _experienceService.AddExperienceAsync(User.GetUserId(), request);
-            return CreatedAtAction("experiencemanager", new { id = response.ExperienceID }, response);
+            return CreatedAtAction(nameof(GetExperiences), response);
+        }
+
+        [HttpPatch("updateexperienceexport/{experienceId:int}")]
+        public async Task<IActionResult> UpdateExperienceExport(int experienceId, ExperiencePublicityRequest request)
+        {
+            await _experienceService.UpdateExperiencePrivacy(User.GetUserId(), experienceId, request);
+            return NoContent();
         }
     }
 }

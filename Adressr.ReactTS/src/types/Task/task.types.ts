@@ -9,6 +9,7 @@ export interface DashboardExpTaskResponse {
     experienceID: number;
     companyName: string;
     roleTitle: string;
+    isExported: boolean;
     openTaskCount: number;
     tasks: DashboardTaskMiniResponse[];
 }
@@ -28,5 +29,16 @@ export interface WorkTaskResponse extends DashboardTaskMiniResponse {
 export interface CreateWorkTaskRequest {
     description: string;
     isDone: boolean;
-    subTasks: CreateWorkTaskRequest[];
+    completedDate: string | null;
+    subTasks: CreateSubTask[];
+}
+
+export interface CreateSubTask {
+    description: string;
+    isDone: boolean;
+    completedDate: string | null;
+}
+
+export interface UpdateTaskCompletionRequest {
+    isDone: boolean;
 }

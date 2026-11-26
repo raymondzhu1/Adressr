@@ -9,7 +9,9 @@ namespace Adressr.Library.Models
 
         public bool IsDone { get; set; }
 
-        public List<CreateWorkTaskRequest> SubTasks { get; set; } = [];
+        public DateTime? CompletedDate { get; set; }
+
+        public List<CreateSubTask> SubTasks { get; set; } = [];
 
         //public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         //{

@@ -13,14 +13,14 @@ namespace Adressr.Library.Models
 
         public bool IsExported { get; set; }
 
-        public DateTime StartDate { get; set; }
+        public DateOnly StartDate { get; set; }
 
-        public DateTime? EndDate { get; set; }
+        public DateOnly? EndDate { get; set; }
 
-        public List<SkillResponse>? Skills { get; set; }
+        public List<SkillResponse> Skills { get; set; } = [];
 
-        public List<WorkTaskResponse>? PreviousTasks { get; set; }
+        public List<WorkTaskResponse> PreviousTasks { get; set; } = [];
 
-        public List<WorkTaskResponse>? CurrentTasks { get; set; }
+        public List<WorkTaskResponse> CurrentTasks { get; set; } = [];
     }
 }

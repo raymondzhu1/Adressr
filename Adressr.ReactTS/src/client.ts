@@ -7,7 +7,7 @@ export class ApiError extends Error {
     readonly problem: ProblemDetails | null;
 
     constructor(status: number, problem: ProblemDetails | null){
-        super(problem?.title ?? 'Request failed (${status}).');
+        super(problem?.title ?? `Request failed (${status}).`);
         this.status = status;
         this.problem = problem;
     }
@@ -65,6 +65,16 @@ export const get = <TResponse>(path: string, token?: string, signal?: AbortSigna
 export const put = <TResponse>(path: string, payload: unknown, token: string, signal?: AbortSignal) => 
     request<TResponse>(path, {
         method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload),
+        signal
+    }, token);
+
+export const patch = <TResponse>(path: string, payload: unknown, token: string, signal?: AbortSignal) =>
+    request<TResponse>(path, {
+        method: "PATCH",
         headers: {
             "Content-Type": "application/json"
         },

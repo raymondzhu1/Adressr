@@ -23,3 +23,7 @@ export interface CreateExperienceRequest {
     skills: SkillRequest[];
     tasks: CreateWorkTaskRequest[];
 }
+
+export interface ExperiencePublicityRequest {
+    isExported: boolean;
+}

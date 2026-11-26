@@ -45,6 +45,38 @@ namespace Adressr.Service
             };
         }
 
+        private static bool CalculateIfComplete(CreateWorkTaskRequest task)
+        {
+            if(task.SubTasks.Count > 0)
+            {
+                return task.SubTasks.All(subTask => subTask.IsDone);
+            }
+            else
+            {
+                return task.IsDone;
+            }
+        }
+
+        private static DateTime? CalculateTaskCompletedDate(bool realIsDone, CreateWorkTaskRequest task)
+        {
+            //Don't use task.IsDone because it will be false by default cuz we didn't do the calculations in the front end side.
+            if(realIsDone)
+            {
+                if (task.SubTasks.Count > 0)
+                {
+                    return task.SubTasks.Max(subTask => subTask.CompletedDate);
+                }
+                else
+                {
+                    return task.CompletedDate ?? DateTime.UtcNow;
+                }
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         private async Task<List<ExperienceResponse>> BuildResponseAsync(List<Experience> experiences, CancellationToken cancellationToken)
         {
             if(experiences.Count == 0)
@@ -71,27 +103,46 @@ namespace Adressr.Service
                     IsExported = exp.IsExported,
                     Skills = skillsByExperience[exp.ExperienceID].OrderBy(skill => skill.Name).Select(ToSkillResponse).ToList(),
                     CurrentTasks = byParent[null].Where(task => !task.IsDone).OrderBy(task => task.WorkTaskID).Select(task => ToTaskResponse(task, byParent)).ToList(), //tasksByExperience[exp.ExperienceID].Where(task => !task.IsDone).OrderBy(task => task.WorkTaskID).Select(ToTaskResponse).ToList()
-                    PreviousTasks = byParent[null].Where(task => task.IsDone).OrderByDescending(task => task.CompletedDate).Select(task => ToTaskResponse(task, byParent)).ToList() //tasksByExperience[exp.ExperienceID].Where(task => task.IsDone).OrderByDescending(task => task.CompletedDate).Select(ToTaskResponse).ToList()
+                    PreviousTasks = byParent[null].Where(task => task.IsDone).OrderBy(task => task.CompletedDate).Select(task => ToTaskResponse(task, byParent)).ToList() //tasksByExperience[exp.ExperienceID].Where(task => task.IsDone).OrderByDescending(task => task.CompletedDate).Select(ToTaskResponse).ToList()
                 };
             }).ToList();
 
             return result;
         }
 
-        private static WorkTask NewTask(string description, bool isDone, CreateWorkTaskRequest task)
+        private static WorkTask NewTask(string description, CreateWorkTaskRequest task, Experience experience)
         {
-            return new WorkTask
+            bool realIsDone = CalculateIfComplete(task);
+            WorkTask ToReturn = new WorkTask
             {
                 Description = description,
-                IsDone = isDone,
-                CompletedDate = DateTime.UtcNow,
-                SubTasks = task.SubTasks.Select(subTask => new WorkTask
-                {
-                    Description = subTask.Description,
-                    IsDone = subTask.IsDone,
-                    CompletedDate = DateTime.UtcNow
+                IsDone = realIsDone,
+                CompletedDate = CalculateTaskCompletedDate(realIsDone, task),
+                SubTasks = task.SubTasks.Select(subTask => {
+                    WorkTask processedSubTask = new WorkTask
+                    {
+                        Description = subTask.Description,
+                        IsDone = subTask.IsDone,
+                        CompletedDate = subTask.IsDone ? ((subTask.CompletedDate is not null) ? subTask.CompletedDate : DateTime.UtcNow) : null,
+                    };
+                    experience.Tasks.Add(processedSubTask);
+                    return processedSubTask;
                 }).ToList()
             };
+            experience.Tasks.Add(ToReturn);
+            return ToReturn;
+            //return new WorkTask
+            //{
+            //    Description = description,
+            //    IsDone = realIsDone,
+            //    CompletedDate = CalculateTaskCompletedDate(realIsDone, task),
+            //    SubTasks = task.SubTasks.Select(subTask => new WorkTask
+            //    {
+            //        Description = subTask.Description,
+            //        IsDone = subTask.IsDone,
+            //        CompletedDate = subTask.IsDone ? ((subTask.CompletedDate is not null) ? subTask.CompletedDate : DateTime.UtcNow) : null,
+            //    }).ToList()
+            //};
         }
 
         public async Task<List<ExperienceResponse>> GetExperiencesExportedByProfileIdAsync(int profileId, CancellationToken cancellationToken)
@@ -143,10 +194,18 @@ namespace Adressr.Service
             //    currentTasks = request.CurrentTasks.Select(task => NewTask(task.Description, task.IsDone, task)).ToList();
             //}
 
-            List<WorkTask> tasks = request.Tasks.Select(task => NewTask(task.Description, task.IsDone, task)).ToList();
+            List<WorkTask> tasks = request.Tasks.Select(task => NewTask(task.Description, task, experience)).ToList(); //we probably don't need the tasks variable, could just call the method and return void, but I'll leave it for now?
 
-            //experience.Tasks = previousTasks.Concat(currentTasks).ToList();
-            experience.Tasks = tasks;
+            ////experience.Tasks = previousTasks.Concat(currentTasks).ToList();
+            ////experience.Tasks = tasks.ToList(); //Dereference the previous list we're gonna iterate over, otherwise exception occurs.
+            //foreach(WorkTask task in tasks)
+            //{
+            //    experience.Tasks.Add(task);
+            //    foreach(WorkTask subTask in task.SubTasks)
+            //    {
+            //        experience.Tasks.Add(subTask);
+            //    }
+            //}
 
             List<Skill> skills = [];
             if (request.Skills != null)
@@ -173,6 +232,15 @@ namespace Adressr.Service
             await _experienceRepository.AddAsync(experience);
             await _repositorySaver.SaveChangesAsync();
             return (await BuildResponseAsync([experience], CancellationToken.None))[0]; //BuildResponseAsync creates a list, but we just need one entry which is the first one.
+        }
+
+        public async Task UpdateExperiencePrivacy(int userId, int experienceId, ExperiencePublicityRequest request)
+        {
+            //We include userId not matching the actual experience's user id in this to not reveal volume of data we have.
+            //Or at least the would probably matter more in an actual project, but not really here.
+            Experience experienceUpdated = await _experienceRepository.GetExperienceAuthorizedAsync(userId, experienceId) ?? throw new NotFoundException(nameof(Experience), experienceId);
+            experienceUpdated.IsExported = request.IsExported;
+            await _repositorySaver.SaveChangesAsync();
         }
     }
 }

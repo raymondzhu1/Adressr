@@ -24,5 +24,26 @@ namespace AdressrNET.Controllers
             List<DashboardExpTaskResponse> response = await _workTaskService.GetOpenTasksForUserAsync(User.GetUserId(), cancellationToken);
             return response;
         }
+
+        [HttpPost("addtask/{experienceId:int}")]
+        public async Task<ActionResult<WorkTaskResponse>> AddWorkTaskToExperience(int experienceId, CreateWorkTaskRequest request)
+        {
+            WorkTaskResponse response = await _workTaskService.AddTaskToExperienceAsync(User.GetUserId(), experienceId, request);
+            return CreatedAtAction(nameof(ExperienceController.GetExperiences), "Experience", null, response);
+        }
+
+        [HttpPost("addsubtask/{parentTaskId:int}")]
+        public async Task<ActionResult<WorkTaskResponse>> AddSubTaskToTask(int parentTaskId, CreateSubTask request)
+        {
+            WorkTaskResponse response = await _workTaskService.AddSubtaskToTaskAsync(User.GetUserId(), parentTaskId, request);
+            return CreatedAtAction(nameof(ExperienceController.GetExperiences), "Experience", null, response);
+        }
+
+        [HttpPatch("taskcompletion/{workTaskId:int}")]
+        public async Task<IActionResult> UpdateTaskCompletion(int workTaskId, UpdateTaskCompletionRequest request)
+        {
+            await _workTaskService.SetCompletionAsync(User.GetUserId(), workTaskId, request);
+            return NoContent();
+        }
     }
 }
