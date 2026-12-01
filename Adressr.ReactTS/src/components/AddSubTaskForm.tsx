@@ -9,7 +9,7 @@ const KEY = "subtask";
 
 interface AddSubTaskFormProps {
     startDate: string; //Utilize startDate for an experience to validate subTask completion date versus experience start date.
-    endDate: string | null;
+    endDate: string | null; //Experience endDate
     onSubmit: (subTask: CreateSubTask) => Promise<unknown>;
     onClose: () => void;
 }
@@ -42,6 +42,13 @@ export function AddSubTaskForm({ startDate, endDate, onSubmit, onClose }: AddSub
             return;
         }
 
+        if(endDate) {
+            draft.isDone = true;
+            draft.completedDate = endDate;
+            setIsDone(true);
+            setCompletedDate(completedDate);
+        }
+
         setIsSubmitting(true);
         try {
             await onSubmit(subTaskToRequest(draft));
@@ -63,7 +70,7 @@ export function AddSubTaskForm({ startDate, endDate, onSubmit, onClose }: AddSub
 
     return(
         <form className="add-task add-task--inline" onSubmit={handleSubmit} noValidate>
-            {formError && <p className="manager__error" role="alert">{formError}</p>}
+            <h4 className="add-task__title">New Subtask</h4>
 
             <FormField id={`${id}-description`} label="New subtask" hideLabel placeholder="Enter subtask description" value={description} onChange={(value) => {
                     setDescription(value);
@@ -73,10 +80,13 @@ export function AddSubTaskForm({ startDate, endDate, onSubmit, onClose }: AddSub
                 error={errorFor(KEY)}
             />
 
+            {formError && <p className="manager__error" role="alert">{formError}</p>}
+
             <DoneFields idPrefix={id} label="Already Done" done={isDone} date={completedDate} dateError={errorFor(`${KEY}-date`)} onDone={setIsDone} onDate={(value) => {
                     setCompletedDate(value);
                     touch(`${KEY}-date`);
                 }}
+                disabled={endDate ? true : false}
             />
 
             <div className="add-task__actions">

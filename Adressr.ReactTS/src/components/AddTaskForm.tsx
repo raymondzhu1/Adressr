@@ -6,10 +6,11 @@ import { TaskDraftFields } from "./TaskDraftFields";
 
 interface AddTaskFormProps {
     startDate: string;
+    endDate: string | null;
     onSubmit: (task: CreateWorkTaskRequest) => Promise<unknown>;
 }
 
-export function AddTaskForm({ startDate, onSubmit }: AddTaskFormProps) {
+export function AddTaskForm({ startDate, endDate, onSubmit }: AddTaskFormProps) {
     const formId = useId();
     const keys = useRef(0);
     const nextKey = () => keys.current++;
@@ -21,7 +22,7 @@ export function AddTaskForm({ startDate, onSubmit }: AddTaskFormProps) {
     const [formError, setFormError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const errors = validateDrafts(draft, { startDate, endDate: null});
+    const errors = validateDrafts(draft, { startDate, endDate: endDate});
     const errorFor = (key: string) => (attempted || touched.has(key) ? errors[key] : undefined);
     const touch = (key: string) => setTouched((current) => (current.has(key) ? current : new Set(current).add(key)));
 
@@ -39,6 +40,11 @@ export function AddTaskForm({ startDate, onSubmit }: AddTaskFormProps) {
         setAttempted(true);
         if(Object.keys(errors).length > 0) {
             return;
+        }
+
+        if(endDate) {
+            draft.isDone = true;
+            draft.completedDate = endDate;
         }
 
         setIsSubmitting(true);
@@ -72,7 +78,7 @@ export function AddTaskForm({ startDate, onSubmit }: AddTaskFormProps) {
             <h4 className="add-task__title">New Task</h4>
             {formError && <p className="manager__error" role="alert">{formError}</p>}
 
-            <TaskDraftFields idPrefix={formId} keyPrefix="" draft={draft} onChange={setDraft} errorFor={errorFor} touch={touch} nextKey={nextKey} />
+            <TaskDraftFields idPrefix={formId} keyPrefix="" draft={draft} onChange={setDraft} errorFor={errorFor} touch={touch} nextKey={nextKey} disabled={endDate ? true : false} />
 
             <div className="add-task__actions">
                 <button type="submit" className="button button--fit" disabled={isSubmitting}>

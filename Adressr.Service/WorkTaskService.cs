@@ -108,8 +108,14 @@ namespace Adressr.Service
         {
             WorkTask task = await _workTaskRepository.GetTaskAndLoadRelatedAsync(workTaskId, userId) ?? throw new NotFoundException(nameof(WorkTask), workTaskId);
 
+            if(task.Experience.EndDate is not null && !request.IsDone)
+            {
+                throw new ConflictException("Cannot change task's completion to incomplete after experience has already ended.");
+            }
+
             if(task.SubTasks.Count > 0)
             {
+                //If you ever support multi-subtasks this will obviously break.
                 throw new ConflictException("This task's completion is based off its subtask completion.");
             }
 
@@ -127,6 +133,11 @@ namespace Adressr.Service
         public async Task<WorkTaskResponse> AddSubtaskToTaskAsync(int userId, int parentTaskId, CreateSubTask request)
         {
             WorkTask parentTask = await _workTaskRepository.GetTaskAndRelatedWithTrackingAsync(userId, parentTaskId) ?? throw new NotFoundException(nameof(WorkTask), parentTaskId);
+
+            if(parentTask.Experience.EndDate is not null && !request.IsDone)
+            {
+                throw new ConflictException("A subtask is not allowed to be incomplete if experience is completed. Please add it as finished.");
+            }
 
             if(request.CompletedDate is DateTime date)
             {
@@ -176,6 +187,10 @@ namespace Adressr.Service
             //    Description = subtask.Description,
             //    IsDone = subtask.IsDone
             //}).ToList();
+            if(experience.EndDate is not null && (!request.IsDone || request.SubTasks.Any(subTask => !subTask.IsDone)))
+            {
+                throw new ConflictException("A task or its subtask is not allowed to have an unfinished task.");
+            }
 
             if(request.CompletedDate is DateTime date)
             {

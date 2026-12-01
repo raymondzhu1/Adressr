@@ -204,7 +204,7 @@ export function AddExperiencePage() {
                                     Remove task
                                 </button>
                             </div>
-                            <TaskDraftFields idPrefix={`${formId}-task-${task.key}`} keyPrefix={`task-${task.key}-`} draft={task} onChange={changeTask} errorFor={taskErrorFor} touch={touchTaskField} nextKey={nextKey} />
+                            <TaskDraftFields idPrefix={`${formId}-task-${task.key}`} keyPrefix={`task-${task.key}-`} draft={task} onChange={changeTask} errorFor={taskErrorFor} touch={touchTaskField} nextKey={nextKey} disabled={!isCurrent}/>
                         </div>
                     ))}
 

@@ -11,9 +11,10 @@ interface TaskDraftFieldsProps {
     errorFor: (errorKey: string) => string | undefined;
     touch: (errorKey: string) => void;
     nextKey: () => number;
+    disabled?: boolean;
 }
 
-export function TaskDraftFields({ idPrefix, keyPrefix, draft, onChange, errorFor, touch, nextKey }: TaskDraftFieldsProps) {
+export function TaskDraftFields({ idPrefix, keyPrefix, draft, onChange, errorFor, touch, nextKey, disabled=false }: TaskDraftFieldsProps) {
     const[focusKey, setFocusKey] = useState<number | null>(null);
 
     useEffect(() => {
@@ -55,6 +56,7 @@ export function TaskDraftFields({ idPrefix, keyPrefix, draft, onChange, errorFor
                             setTask({completedDate});
                             touch(errorKey("completedDate"));
                         }}
+                        disabled={disabled}
                     />
                 )}
             </div>
@@ -77,6 +79,7 @@ export function TaskDraftFields({ idPrefix, keyPrefix, draft, onChange, errorFor
                                 setSubTask(sub.key, { completedDate });
                                 touch(errorKey(`sub-${sub.key}-date`));
                             }}
+                            disabled={disabled}
                         />
                         <button type="button" className="manager__link-button" aria-label={`Remove subtask ${index + 1}`} onClick={() => removeSubTask(sub.key)}>
                             Remove

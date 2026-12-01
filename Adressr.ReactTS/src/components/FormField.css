@@ -49,6 +49,7 @@
 .field__error {
     color: var(--danger);
     font-size: 0.875rem;
+    min-height: 1.5em;
 }
 
 .field__input:-webkit-autofill {

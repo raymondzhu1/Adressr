@@ -39,7 +39,7 @@ export function ExperienceManager() {
                     <h1 className="manager__title">Experiences</h1>
                     <Link className="button button--fit" to="/experiencemanager/add">Add experience</Link>
                 </div>
-                <p className="manager__lead">Every experience added here is private until you choose to display it on your profile using the "Make Public" button.</p>
+                <p className="manager__lead">Every experience added here is private until you choose to display it on your profile using the "Make Public" button. Any text in red, that arise due to an issue processing your request, will not appear in your exported experience(s) in your profile.</p>
             </div>
             {renderBody()}
         </main>

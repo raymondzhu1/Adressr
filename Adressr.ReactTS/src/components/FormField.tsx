@@ -56,7 +56,7 @@ export function FormField({ id, label, value, onChange, onBlur, type="text", aut
             ) : (
                 <input {...shared} className="field__input" type={type} onChange={(e) => onChange(e.target.value)} />
             )}
-            {error && <p className="field__error" id={errorId} role="alert">{error}</p>}
+            <p className="field__error" id={errorId} role="alert">{error}</p> {/* {error && */}
         </div>
     );
 }

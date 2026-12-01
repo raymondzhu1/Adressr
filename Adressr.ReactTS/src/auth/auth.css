@@ -16,7 +16,7 @@
     max-width: 26rem;
 }
 
-.auth_title {
+.auth__title {
     margin-bottom: 1.5rem;
     font-size: 1.75rem;
     font-weight: 750;
@@ -26,7 +26,7 @@
 
 .auth__form {
     display: grid;
-    gap: 1.125rem;
+    gap: 0.5rem;
 }
 
 .auth_error {
@@ -42,7 +42,7 @@
 }
 
 .auth__submit {
-    margin-top: 5rem;
+    margin-top: 4rem;
     border-radius: var(--auth-radius);
 }
 
