@@ -46,7 +46,7 @@ export function AddSubTaskForm({ startDate, endDate, onSubmit, onClose }: AddSub
             draft.isDone = true;
             draft.completedDate = endDate;
             setIsDone(true);
-            setCompletedDate(completedDate);
+            setCompletedDate(endDate);
         }
 
         setIsSubmitting(true);
