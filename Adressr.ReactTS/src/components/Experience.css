@@ -1,3 +1,41 @@
+.clickable {
+    cursor: pointer;
+}
+
+.collapse-button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    margin: 0;
+    padding: 0.45rem 0.35rem 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.collapse-arrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 0.12rem solid currentColor; /* currentColor is assumed automatically by border stuff, but just make it explicit here just in case and in case some finnicky thing happens to reset color for some reaosn. */
+    border-bottom: 0.12rem solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.1s ease;
+}
+
+.collapse-arrow--open {
+    transform: rotate(45deg);
+}
+
+.collapse-button:hover {
+    opacity: 0.7;
+}
+
+.collapse-button:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px; /* If we make an outline gotta make space for it, so add some offset by 2px, give it that 1px more to put even a modicum of space if it ever got to the point we needed that space idk. */
+}
+
 .entry__bar {
     display: flex;
     justify-content: flex-end;
@@ -204,7 +242,7 @@
 }
 
 .mark.mark--disabled {
-    cursor: default;
+    cursor: not-allowed;
 }
 
 .experience__header {

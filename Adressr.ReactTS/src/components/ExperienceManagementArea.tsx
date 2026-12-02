@@ -41,6 +41,10 @@ function AddSubTask({ startDate, endDate, onAdd }: AddSubTaskProps) {
 }
 
 export function ExperienceManagementArea({ experience }: { experience: ExperienceResponse }) {
+    const tasks = [...experience.currentTasks, ...experience.previousTasks];
+
+    const [collapsedTaskIds, setCollapsedTaskIds] = useState<Set<number>>(() => new Set(tasks.map(task => task.workTaskID)));
+
     const isCurrent = experience.endDate === null;
     const EXPERIENCE_PATH = import.meta.env.VITE_EXPERIENCES_PATH;
     const TASKS_PATH = import.meta.env.VITE_TASKS_PATH;
@@ -55,7 +59,20 @@ export function ExperienceManagementArea({ experience }: { experience: Experienc
     const addTaskMutation = useAuthorizedMutation(addTask, [`${EXPERIENCE_PATH}/experiencemanager`, `${TASKS_PATH}/dashboard`]);
     const addSubTaskMutation = useAuthorizedMutation(addSubTask, [`${EXPERIENCE_PATH}/experiencemanager`, `${TASKS_PATH}/dashboard`]);
 
-    const tasks = [...experience.currentTasks, ...experience.previousTasks];
+    function toggleCollapse(taskId: number) {
+        setCollapsedTaskIds(previousTaskIds => {
+            const newTaskIdsSet = new Set(previousTaskIds);
+
+            if(newTaskIdsSet.has(taskId)) {
+                newTaskIdsSet.delete(taskId);
+            }
+            else {
+                newTaskIdsSet.add(taskId);
+            }
+
+            return newTaskIdsSet;
+        });
+    }
 
     return(
         <ExperienceArea companyName={experience.companyName} roleTitle={experience.roleTitle} description={experience.description} isExported={experience.isExported} onExport={(isExported) => exportMutation.mutate({ experienceId: experience.experienceID, request: { isExported: isExported }})}>
@@ -73,7 +90,7 @@ export function ExperienceManagementArea({ experience }: { experience: Experienc
                 <p className="manager__error" role="alert">Something went wrong with setting the task's completion status. If the experience is already completed it cannot be switched back to incomplete. If that's not the issue, contact support?</p>
             )}
 
-            <TaskAreaList tasks={tasks} disabled={setDoneMutation.isPending || !isCurrent} onToggle={(taskId, isDone) => setDoneMutation.mutate({ taskId, request: { isDone: isDone }})} renderFooter={(task) => ( /* We use mutate here because we don't need to await it. There's no additional steps after it does what it does. Set isCurrent ? : undefined in renderFooter if you wanna limit user from toggling finished experiences. */
+            <TaskAreaList tasks={tasks} collapsedTaskIds={collapsedTaskIds} disabled={setDoneMutation.isPending || !isCurrent} onToggle={(taskId, isDone) => setDoneMutation.mutate({ taskId, request: { isDone: isDone }})} onToggleCollapse={toggleCollapse} renderFooter={(task) => ( /* We use mutate here because we don't need to await it. There's no additional steps after it does what it does. Set isCurrent ? : undefined in renderFooter if you wanna limit user from toggling finished experiences. */
                 <AddSubTask startDate={experience.startDate} endDate={experience.endDate} onAdd={(subTask) => addSubTaskMutation.mutateAsync({ taskId: task.workTaskID, request: subTask })}/> /*onAdd={(description, isDone) => addSubTaskMutation.mutateAsync({ taskId: task.workTaskID, request: { description: description, isDone: isDone, completedDate: null} })}  */
             )} />
 

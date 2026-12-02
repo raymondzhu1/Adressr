@@ -42,12 +42,21 @@ namespace Adressr.Service
 
             ProfileResponse result = new ProfileResponse
             {
+                ProfileID = profile.ProfileID,
                 Name = profile.Name,
                 Education = profile.Education,
                 ProfilePicLocation = profile.ProfilePicLocation,
                 Experience = experiences,
-                Interests = interests.OrderByDescending(i => i.CreatedDate).Select(i => i.InterestText).ToList(),
-                Hobbies = hobbies.OrderByDescending(h => h.CreatedDate).Select(h => h.HobbyText).ToList()
+                Interests = interests.OrderByDescending(i => i.CreatedDate).Select(i => new ProfileInterestResponse
+                {
+                    ProfileInterestID = i.ProfileInterestID,
+                    InterestText = i.InterestText
+                }).ToList(),
+                Hobbies = hobbies.OrderByDescending(h => h.CreatedDate).Select(h => new ProfileHobbyResponse
+                {
+                    ProfileHobbyID = h.ProfileHobbyID,
+                    HobbyText = h.HobbyText
+                }).ToList()
             };
             return result;
         }

@@ -23,7 +23,6 @@ namespace AdressrNET.Controllers
         public async Task<ActionResult<ProfileResponse>> GetProfile(string username, CancellationToken cancellationToken)
         {
             int? viewerUserId = User.Identity?.IsAuthenticated == true ? User.GetUserId() : null;
-
             ProfileResponse? profile = await _profileService.GetByUsernameAsync(username, viewerUserId, cancellationToken);
             if(profile is null)
             {
