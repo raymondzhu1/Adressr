@@ -71,7 +71,7 @@ export function SkillsInput({ skills, onAdd, removeError, disabled, children }: 
                     onKeyDown={(event) => {
                         if(event.key === "Enter") {
                             event.preventDefault();
-                            addSkill();
+                            void addSkill();
                         }
                     }}
                     error={removeError ?? error}
