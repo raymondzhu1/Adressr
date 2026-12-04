@@ -189,7 +189,11 @@ export function AddExperiencePage() {
 
                 <fieldset className="manager__group">
                     <legend>*Skills</legend>
-                    <SkillsInput skills={skillList} onChange={setSkillList} />
+                    <SkillsInput skills={skillList} onAdd={(skillRequest) => {
+                            setSkillList((currentList) => [...currentList, skillRequest]);
+                        }}
+                        onRemove={(skill) => setSkillList((currentList) => currentList.filter((s) => s.name !== skill.name))}
+                    />
                 </fieldset>
 
                 <fieldset className="manager__group">

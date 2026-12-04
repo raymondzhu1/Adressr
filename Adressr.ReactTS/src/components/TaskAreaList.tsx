@@ -32,7 +32,12 @@ function StatusLine({ done, text, onToggle, onToggleCollapse, disabled, isCollap
     if(!onToggle) {
         return(
             <>
-                {/* If you want to be not lazy you can add onToggleCollapse stuff here for demo's sake, and you SHOULD, but I'm not gonna. For an actual product, I would though. */}
+                {/* If you want to be not lazy you can add onToggleCollapse stuff into demo portion but eh, and you SHOULD, but I'm not gonna. For an actual product, I would though. */}
+                {onToggleCollapse && (
+                    <button className="collapse-button" type="button" onClick={onToggleCollapse} aria-expanded={!isCollapsed} aria-label={isCollapsed ? "Expand" : "Collapse"}>
+                        <span className={isCollapsed ? "collapse-arrow" : "collapse-arrow collapse-arrow--open"} />
+                    </button>
+                )}
                 <span className={`mark mark--notoggle ${done ? "mark--done": ""} ${disabled ? "mark--disabled" : ""}`} aria-hidden="true" />
                 <span>
                     <span className="visually-hidden">{done ? "Done: " : "Not done: "}</span>

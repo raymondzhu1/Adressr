@@ -8,6 +8,7 @@ interface BasicExperienceProps {
     description?: string;
     startDate?: string;
     endDate?: string | null;
+    isManagement?: boolean;
     children?: ReactNode;
 }
 
@@ -31,7 +32,7 @@ interface NormalExperienceProps extends BasicExperienceProps {
 
 type ExperienceAreaProps = DemoExperienceProps | DashboardExperienceProps | NormalExperienceProps;
 
-export function ExperienceArea({ companyName, roleTitle, description, startDate, endDate, isExported, onExport, tone = "default", children }: ExperienceAreaProps) {
+export function ExperienceArea({ companyName, roleTitle, description, startDate, endDate, isExported, onExport, tone = "default", isManagement = false, children }: ExperienceAreaProps) {
     const [published, setPublished] = useState(false);
 
     const exportDecider = tone === "demo" ? published : isExported ?? false;
@@ -61,7 +62,7 @@ export function ExperienceArea({ companyName, roleTitle, description, startDate,
             </header>
             {description && <p className="experience__description">{description}</p>}
             {children}
-            {tone !== "dashboard" && (
+            {isManagement && (
                 <button type="button" className="entry__publish" onClick={handleExport}> {/* Need to remove when viewing this from a profile. () => tone === "demo" ? setPublished((value) => !value) : onExport ? onExport(!isExported) : setPublished((value) => !value)*/}
                     {exportDecider ? "Make private" : "Make public"}
                 </button>

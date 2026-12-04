@@ -92,5 +92,7 @@ namespace Adressr.Data.Repository.Interface
         /// The experience entry from the database with no tracking attached. Returns null if no corresponding experience exists.
         /// </returns>
         Task<Experience?> GetAuthorizedNoTrack(int userId, int experienceId);
+
+        Task<Experience?> GetExperienceWithSkillLoadedAsync(int userId, int experienceId);
     }
 }

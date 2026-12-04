@@ -15,8 +15,8 @@
 }
 
 .collapse-arrow {
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.43rem;
+    height: 0.43rem;
     border-right: 0.12rem solid currentColor; /* currentColor is assumed automatically by border stuff, but just make it explicit here just in case and in case some finnicky thing happens to reset color for some reaosn. */
     border-bottom: 0.12rem solid currentColor;
     transform: rotate(-45deg);
@@ -25,6 +25,15 @@
 
 .collapse-arrow--open {
     transform: rotate(45deg);
+}
+
+.experience-manager-collapse-arrow--open {
+    transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.collapse-arrow--open.tasklist-collapse-arrow--open, 
+.experience-manager-collapse-arrow--open.tasklist-collapse-arrow--open {
+    margin-left: 0.2rem;
 }
 
 .collapse-button:hover {

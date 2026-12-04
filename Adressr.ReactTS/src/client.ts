@@ -82,6 +82,12 @@ export const patch = <TResponse>(path: string, payload: unknown, token: string, 
         signal
     }, token);
 
+export const del = <TResponse>(path: string, token: string, signal?: AbortSignal) =>
+    request<TResponse>(path, {
+        method: "DELETE",
+        signal
+    }, token);
+
 // export const anonymousGet = <TResponse>(path: string) => 
 //     request<TResponse>(path, {
 //         method: "GET",

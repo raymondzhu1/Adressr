@@ -6,6 +6,7 @@ import { AppLayout } from "./AppLayout";
 import { RequireAuth } from "./auth/RequireAuth";
 import { ExperienceManager } from "./views/experience/ExperienceManager";
 import { AddExperiencePage } from "./views/experience/AddExperiencePage";
+import { ProfilePage } from "./views/profile/ProfilePage";
 
 export const router = createBrowserRouter([
     {
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
             { index: true, element: <HomePage />}, //Temp landing page.
             { path: "login", element: <Login />},
             { path: "register", element: <Register />},
+            { path: "profile/:username", element: <ProfilePage />},
             {
                 element: <RequireAuth />,
                 children: [

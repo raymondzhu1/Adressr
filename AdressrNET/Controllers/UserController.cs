@@ -42,7 +42,7 @@ namespace AdressrNET.Controllers
             }
             else
             {
-                Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, loginAttempt.UserID.ToString())];
+                Claim[] claims = [new Claim(ClaimTypes.NameIdentifier, loginAttempt.UserID.ToString()), new Claim("preferred_username", loginAttempt.Username)];
                 SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
                 JwtSecurityToken token = new JwtSecurityToken(
                     issuer: _jwtSettings.Issuer,

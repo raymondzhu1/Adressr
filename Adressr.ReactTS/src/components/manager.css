@@ -81,6 +81,10 @@
     background: var(--surface);
 }
 
+.chips__item.chips__item--padright {
+    padding-right: 0.75rem;
+}
+
 .chips__remove {
     width: 1.5rem;
     height: 1.5rem;
@@ -96,6 +100,11 @@
 .chips__remove:hover {
     background: var(--ground);
     color: var(--text);
+}
+
+.chips__remove:disabled {
+    opacity: 0.7;
+    cursor: progress;
 }
 
 .manager {
@@ -259,6 +268,16 @@
     font-size: 0.9375rem;
 }
 
+.manager__section {
+    margin-top: 1.5rem;
+}
+
+.manager__section-title {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
 .inline-add {
     display: flex;
     align-items: flex-start;
@@ -273,6 +292,10 @@
 .skills {
     display: grid;
     gap: 0.75rem;
+}
+
+.skills .inline-add {
+    margin-top: 0;
 }
 
 .skills__add {

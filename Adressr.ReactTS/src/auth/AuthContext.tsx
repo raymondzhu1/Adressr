@@ -1,9 +1,11 @@
-import { useCallback, createContext, useContext, useState, type ReactNode } from "react";
+import { useCallback, createContext, useContext, useState, type ReactNode, useMemo } from "react";
+import { readUsername } from "./token";
 
 const TOKEN_KEY = "adressr_token";
 
 interface AuthContextValue {
     token: string | null;
+    username: string | null;
     isAuthenticated: boolean;
     signIn: (token: string) => void;
     signOut: () => void;
@@ -13,6 +15,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
+    const username = useMemo(() => (token ? readUsername(token) : null), [token]);
 
     const signIn = useCallback((newToken: string) => {
         localStorage.setItem(TOKEN_KEY, newToken);
@@ -25,7 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     return (
-        <AuthContext value={{ token, isAuthenticated: token !== null, signIn, signOut }}>
+        <AuthContext value={{ token, username, isAuthenticated: token !== null, signIn, signOut }}>
             {children}
         </AuthContext>
     );

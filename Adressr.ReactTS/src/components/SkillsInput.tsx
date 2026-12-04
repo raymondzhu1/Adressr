@@ -1,24 +1,32 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { FormField } from "./FormField";
-import type { SkillRequest } from "../types/Skill/skill.types";
+import { ApiError } from "../client";
+import type { SkillRequest, SkillResponse } from "../types/Skill/skill.types";
 
 const MAX_SKILLS = 40;
 const MAX_SKILL_LENGTH = 40;
 
+type AnySkill = SkillRequest | SkillResponse;
+
 interface SkillsInputProps {
-    skills: SkillRequest[];
-    onChange: (skills: SkillRequest[]) => void;
+    skills: ReadonlyArray<AnySkill>;
+    onAdd: (skills: SkillRequest) => void | Promise<unknown>;
+    // onRemove: (skill: AnySkill) => void;
+    removeError?: string;
+    disabled?: boolean;
+    children?: ReactNode
 }
 
 const toSkillRequest = (name: string): SkillRequest => ({ name: name.trim() });
 
-export function SkillsInput({ skills, onChange }: SkillsInputProps) {
+export function SkillsInput({ skills, onAdd, removeError, disabled, children }: SkillsInputProps) {
     const id = useId();
     const [text, setText] = useState("");
     const [error, setError] = useState<string | undefined>();
+    const [isAdding, setIsAdding] = useState(false);
     //const [skillList, setSkillList] = useState<SkillRequest[]>([]);
 
-    function addSkill() {
+    async function addSkill() {
         const skillRequest = toSkillRequest(text);
 
         if(!skillRequest?.name) {
@@ -39,9 +47,18 @@ export function SkillsInput({ skills, onChange }: SkillsInputProps) {
             return;
         }
 
-        onChange([...skills, skillRequest]);
-        setText("");
-        setError(undefined);
+        setIsAdding(true);
+        try{
+            await onAdd(toSkillRequest(text));
+            setText("");
+            setError(undefined);
+        }
+        catch(err) {
+            setError(err instanceof ApiError ? err.message : "Couldn't reach the server. Try again.");
+        }
+        finally {
+            setIsAdding(false);
+        }
     }
 
     return(
@@ -57,23 +74,24 @@ export function SkillsInput({ skills, onChange }: SkillsInputProps) {
                             addSkill();
                         }
                     }}
-                    error={error}
+                    error={removeError ?? error}
                 />
-                <button type="button" className="button button--fit skills__add" onClick={addSkill}>
+                <button type="button" className="button button--fit skills__add" disabled={disabled || isAdding} onClick={addSkill}>
                     Add Skill
                 </button>
             </div>
 
-            {skills.length > 0 && (
+            {/* {skills.length > 0 && (
                 <ul className="chips" aria-label="Added skills">
                     {skills.map((skill) => (
                         <li key={skill.name.toLowerCase()} className="chips__item">
                             <span>{skill.name}</span>
-                            <button type="button" className="chips__remove" aria-label={`Remove ${skill.name}`} onClick={() => onChange(skills.filter((s) => s.name !== skill.name))}>x</button>
+                            <button type="button" className="chips__remove" aria-label={`Remove ${skill.name}`} disabled={disabled} onClick={() => onRemove(skill)}>x</button>
                         </li>
                     ))}
                 </ul>
-            )}
+            )} */}
+            {children}
         </div>
     );
 }

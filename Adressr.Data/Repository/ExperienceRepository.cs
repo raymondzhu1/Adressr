@@ -48,6 +48,11 @@ namespace Adressr.Data.Repository
             return _context.Experiences.AsNoTracking().Where(exp => exp.Profile.UserID == userId).OrderByDescending(exp => exp.StartDate).ToListAsync(cancellationToken);
         }
 
+        public Task<Experience?> GetExperienceWithSkillLoadedAsync(int userId, int experienceId)
+        {
+            return _context.Experiences.Include(experience => experience.Skills).SingleOrDefaultAsync(experience => experience.ExperienceID == experienceId && experience.Profile.UserID == userId);
+        }
+
         public async Task<Experience?> UpdateGeneralAsync(Experience experience)
         {
             //This is but one part of the update process, so no SaveChangesAsync() at the end here, otherwise this whole process is not atomic. Still need to update work tasks and maybe skills.
