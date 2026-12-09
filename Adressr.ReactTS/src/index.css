@@ -5,6 +5,9 @@
   --auth-radius: 2px;
 
   --ground: #f3f5f8;
+  --ground-hovered: #c8c9cc;
+  --menu: #ececec;
+  --menu-hovered: #d8d8d8;
   --surface: #ffffff;
   --text: #17202e;
   --muted: #5b6676;
@@ -34,6 +37,9 @@
 @media(prefers-color-scheme: dark) {
   :root {
     --ground: #0f1621;
+    --ground-hovered: #1a2333;
+    --menu: #161b24;
+    --menu-hovered: #212833;
     --surface: #17202e;
     --text: #e8ecf2;
     --muted: #9aa6b8;

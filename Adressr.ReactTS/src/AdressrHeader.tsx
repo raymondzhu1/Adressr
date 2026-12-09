@@ -1,20 +1,8 @@
-import { Link, useNavigate } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+import { Link } from "react-router";
 import { SearchBox } from "./components/SearchBox";
+import { UserWidgetHeader } from "./components/user/UserWidgetHeader";
 
 export function AdressrHeader() {
-    const { isAuthenticated, signOut } = useAuth();
-    const navigate = useNavigate();
-
-    const handleLogout = () => {
-        signOut();
-        navigate("/", {replace: true});
-    };
-
-    const handleLogin = () => {
-        navigate("/login");
-    }
-
     return(
         <header className="site-header">
             <div className="site-header__inner">
@@ -24,11 +12,7 @@ export function AdressrHeader() {
                     <SearchBox />
                 </div>
 
-                {isAuthenticated ? (
-                    <button type="button" className="site-header__action" onClick={handleLogout}>Logout</button>
-                ) : (
-                    <button type="button" className="site-header__action" onClick={handleLogin}>Login</button>
-                )}
+                <UserWidgetHeader />
             </div>
         </header>
     );

@@ -28,7 +28,7 @@ namespace AdressrNET.Controllers
         {
             //Might need to add token here as well if we want user immediately signed in on registration. Otherwise keep as is.
             UserDTO response = await _userService.RegisterAsync(request);
-            return CreatedAtAction(nameof(ProfileController.GetProfile), new { username = response.Username }, response);
+            return CreatedAtAction(nameof(ProfileController.GetProfile), "Profile", new { username = response.Username }, response);
         }
 
         [HttpPost("login")]
