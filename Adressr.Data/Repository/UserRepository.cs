@@ -33,5 +33,15 @@ namespace Adressr.Data.Repository
         {
             return _context.Users.SingleOrDefaultAsync(u => u.Username == SomeKindOfID || u.Email == SomeKindOfID);
         }
+
+        public Task<User?> GetByUserIdAsync(int userId)
+        {
+            return _context.Users.SingleOrDefaultAsync(user => user.UserID == userId);
+        }
+
+        public Task<User?> GetByUserIdAndIncludeProfileAsync(int userId)
+        {
+            return _context.Users.Include(user => user.Profile).SingleOrDefaultAsync(user => user.UserID == userId);
+        }
     }
 }

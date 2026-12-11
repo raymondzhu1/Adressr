@@ -6,5 +6,6 @@ namespace Adressr.Service.Interface
     {
         Task<UserDTO> RegisterAsync(RegisterUserRequest request);
         Task<UserDTO?> VerifyIdentityAsync(string SomeIdentifier, string InputtedPassword);
+        Task<UserDetailsDTO?> GetUserDetailsAsync(int userId);
     }
 }

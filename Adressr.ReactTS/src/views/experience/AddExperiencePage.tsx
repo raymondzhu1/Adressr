@@ -6,6 +6,7 @@ import { FormField } from "../../components/FormField";
 import { useAuthorizedMutation } from "../../auth/useAuthorizedGet";
 import { post } from "../../client";
 import { SkillsInput } from "../../components/SkillsInput";
+import { renderSkills } from "../../components/ExperienceSkills";
 import { TaskDraftFields } from "../../components/TaskDraftFields";
 import { draftToRequest, isTaskOpen, MAX_TASKS, newDraft, validateDrafts, type Errors, type WorkTaskDraft } from "../../components/TaskDrafter";
 import type { ExperienceResponse, CreateExperienceRequest } from "../../types/Experience/experience.types";
@@ -192,8 +193,14 @@ export function AddExperiencePage() {
                     <SkillsInput skills={skillList} onAdd={(skillRequest) => {
                             setSkillList((currentList) => [...currentList, skillRequest]);
                         }}
-                        onRemove={(skill) => setSkillList((currentList) => currentList.filter((s) => s.name !== skill.name))}
-                    />
+                    >
+                        {renderSkills({
+                            skillList: skillList,
+                            isManagement: true,
+                            disabled: false,
+                            onRemove: (skill) => setSkillList((currentList) => currentList.filter((s) => s.name !== skill.name))
+                        })}
+                    </SkillsInput>
                 </fieldset>
 
                 <fieldset className="manager__group">

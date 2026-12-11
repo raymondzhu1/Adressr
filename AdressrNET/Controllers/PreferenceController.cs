@@ -33,8 +33,8 @@ namespace AdressrNET.Controllers
             }
         }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdatePreference(PreferenceDTO preferenceRequest)
+        [HttpPatch]
+        public async Task<IActionResult> UpdatePreference(PreferenceRequest preferenceRequest)
         {
             int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             await _preferenceService.UpdatePreferenceAsync(userId, preferenceRequest);

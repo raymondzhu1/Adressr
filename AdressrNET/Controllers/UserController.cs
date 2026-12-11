@@ -7,6 +7,8 @@ using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using System.IdentityModel.Tokens.Jwt;
+using Microsoft.AspNetCore.Authorization;
+using AdressrNET.Extensions;
 
 namespace AdressrNET.Controllers
 {
@@ -53,6 +55,21 @@ namespace AdressrNET.Controllers
                 );
 
                 return Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token) });
+            }
+        }
+
+        [HttpGet("userdetails")]
+        [Authorize]
+        public async Task<ActionResult<UserDetailsDTO>> GetUserDetails()
+        {
+            UserDetailsDTO? response = await _userService.GetUserDetailsAsync(User.GetUserId());
+            if(response is null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return response;
             }
         }
     }

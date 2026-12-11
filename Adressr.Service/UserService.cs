@@ -224,5 +224,26 @@ namespace Adressr.Service
                 return null;
             }
         }
+
+        public async Task<UserDetailsDTO?> GetUserDetailsAsync(int userId)
+        {
+            User? user = await _userRepository.GetByUserIdAndIncludeProfileAsync(userId);
+            if(user is null)
+            {
+                return null;
+            }
+
+            if(user.Profile is null)
+            {
+                throw new NotFoundException(nameof(User), userId);
+            }
+
+            return new UserDetailsDTO
+            {
+                Email = user.Email,
+                Name = user.Profile.Name,
+                ProfilePicLocation = user.Profile.ProfilePicLocation
+            };
+        }
     }
 }

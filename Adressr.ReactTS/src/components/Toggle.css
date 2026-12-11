@@ -1,0 +1,40 @@
+.toggle {
+    position: relative;
+    width: 3.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 777px;
+    background-color: #d3d3d3;
+    cursor: pointer;
+}
+
+.toggle--on {
+    background-color: var(--accent);
+}
+
+.toggle__slider {
+    position: absolute;
+    top: -0.2175rem;
+    left: -0.3875rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: white;
+    transition: transform 50ms ease;
+}
+
+.toggle--on .toggle__slider {
+    transform: translateX(2rem);
+}
+
+.toggle__label {
+    font-weight: 600;
+    width: 100%;
+}
+
+.toggle__field {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-around;
+}

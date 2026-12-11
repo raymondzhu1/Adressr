@@ -32,6 +32,11 @@
 
   --danger: #b42318;
   --danger-ring: rgb(180 35 24/0.2);
+
+  --setting-max-width: 1440px;
+  --setting-area-background: #cecfd1;
+
+  --current-selected-menu-option: #0e7c66;
 }
 
 @media(prefers-color-scheme: dark) {
@@ -56,6 +61,8 @@
 
     --danger: #fda29b;
     --danger-ring: rgb(253 162 155/0.3);
+
+    --setting-area-background: #1d2736;
   }
 }
 

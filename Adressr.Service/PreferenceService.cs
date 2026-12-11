@@ -34,7 +34,7 @@ namespace Adressr.Service
             return result;
         }
 
-        public async Task UpdatePreferenceAsync(int userId, PreferenceDTO preferenceDTO)
+        public async Task UpdatePreferenceAsync(int userId, PreferenceRequest preferenceDTO)
         {
             Preference? preference = await _preferenceRepository.GetByUserIdAsync(userId);
             if(preference is null)
@@ -42,8 +42,8 @@ namespace Adressr.Service
                 throw new NotFoundException(nameof(Preference), userId);
             }
 
-            preference.DarkMode = preferenceDTO.DarkMode;
-            preference.ProfilePrivate = preferenceDTO.ProfilePrivate;
+            preference.DarkMode = preferenceDTO.DarkMode ?? preference.DarkMode;
+            preference.ProfilePrivate = preferenceDTO.ProfilePrivate ?? preference.ProfilePrivate;
 
             //No UpdateAsync since the preference variable here is tracked due to the GetBy here in this method. Just need SaveChanges.
 

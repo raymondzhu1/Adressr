@@ -20,3 +20,19 @@ export interface UserResponse {
     username: string;
     email: string;
 }
+
+export interface PreferenceDTO {
+    darkMode: boolean;
+    profilePrivate: boolean;
+}
+
+export interface PreferenceRequest {
+    darkMode?: boolean;
+    profilePrivate?: boolean;
+}
+
+export interface UserDetailsDTO {
+    email: string;
+    name: string;
+    profilePicLocation: string;
+}

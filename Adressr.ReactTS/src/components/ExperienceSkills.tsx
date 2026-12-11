@@ -20,7 +20,7 @@ interface ExperienceSkillsProps {
     isManagement?: boolean;
 }
 
-function renderSkills({skillList, isManagement, disabled, onRemove} : renderSkillsProps) {
+export function renderSkills({skillList, isManagement, disabled, onRemove} : renderSkillsProps) {
     return(
         <>
             {skillList.length > 0 && (

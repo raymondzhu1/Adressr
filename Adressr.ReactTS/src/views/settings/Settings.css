@@ -1,0 +1,147 @@
+.setting {
+    flex: 1;
+    margin-top: 2rem;
+}
+
+.setting__content {
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    max-width: 60rem;
+    width: 100%;
+}
+
+.setting__title {
+    margin-bottom: 2.5rem;
+    max-width: var(--setting-max-width);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.setting__side-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem;
+    background: var(--ground);
+}
+
+.setting__menu-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    height: 3.5rem;
+}
+
+.setting__menu-button--selected {
+    color: #27eec6;
+}
+
+.setting__menu-button:hover {
+    background-color: var(--setting-area-background);
+}
+
+.setting__area {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--setting-area-background);
+}
+
+.setting__name {
+    font-weight: 900;
+}
+
+
+.setting__details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+
+.toggle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 26.25rem;
+}
+
+.user-details {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.setting__details, .user-details, .user-details__entry {
+    width: 100%;
+}
+
+.user-details__entry {
+    display: contents;
+    max-width: 26.25rem;
+}
+
+.user-details__label {
+    font-weight: 600;
+}
+
+.user-details__content {
+    font-weight: 500;
+}
+
+.setting, .setting__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.setting, .setting__area {
+    height: 100%;
+    padding-block: 1.25rem;
+}
+
+@media(min-width: 60rem) {
+
+    .setting__side-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        width: 31%;
+        box-sizing: border-box;
+        margin-inline-end: 1.25rem;
+    }
+    
+    .setting__content {
+        display: flex;
+        flex-direction: row;
+        gap: 0;
+        justify-content: center;
+        align-items: unset;
+        max-width: 1440px;
+        width: 100%;
+    }
+
+    .setting__content {
+        flex: 0;
+        height: 100%;
+    }
+}
+
+@media(min-width: 90.6rem) {
+    .setting__title {
+        margin-bottom: 1rem;
+        max-width: var(--setting-max-width);
+        width: 100%;
+        display: initial;
+        justify-content: unset;
+    }
+
+    .setting__content {
+        gap: 10rem;
+    }
+}

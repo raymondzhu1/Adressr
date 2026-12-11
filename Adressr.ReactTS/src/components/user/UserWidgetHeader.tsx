@@ -29,6 +29,9 @@ export function UserWidgetHeader() {
                         <DropdownMenuItem type="link" destination="/experiencemanager">
                             Experience Manager
                         </DropdownMenuItem>
+                        <DropdownMenuItem type="link" destination="/setting">
+                            Settings
+                        </DropdownMenuItem>
                         <DropdownMenuItem type="button" onClick={handleLogout}>
                             Logout
                         </DropdownMenuItem>

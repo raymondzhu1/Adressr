@@ -8,5 +8,7 @@ namespace Adressr.Data.Repository.Interface
         Task<User?> GetByUsernameAsync(string username);
         Task<User?> GetByEmailAsync(string email);
         Task<User?> GetByUsernameOrEmailAsync(string SomeKindOfID);
+        Task<User?> GetByUserIdAsync(int userId);
+        Task<User?> GetByUserIdAndIncludeProfileAsync(int userId);
     }
 }
