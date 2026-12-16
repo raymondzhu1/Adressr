@@ -10,6 +10,7 @@ using System.Text;
 using Adressr.Service.Interface;
 using Adressr.Service;
 using AdressrNET;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,6 +92,17 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseHttpsRedirection();
+
+string configuredPath = builder.Configuration["Storage:UploadsPath"] ?? "uploads"; //Path.Combine(builder.Environment.ContentRootPath, "uploads");
+string uploadsPath = Path.GetFullPath(configuredPath, builder.Environment.ContentRootPath);
+Directory.CreateDirectory(uploadsPath);
+app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
+
 app.UseCors(CorsPolicies.Frontend);
 app.UseAuthentication();
 app.UseAuthorization();

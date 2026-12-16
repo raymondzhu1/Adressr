@@ -1,0 +1,76 @@
+name: adressr
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD}
+      MSSQL_PID: Developer
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -C -b -Q \"SELECT 1\""]
+      interval: 8s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+      environment:
+        DB_SA_PASSWORD: ${DB_SA_PASSWORD}
+        DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      volumes:
+        - ./docker/database/init.sql:/init/init.sql:ro
+      entrypoint: ["/bin/bash", "-c"]
+      command:
+        - >
+          /opt/mssql-tools18/bin/sqlcmd -S db -U sa -P "$DB_SA_PASSWORD" -C -b -v APP_PASSWORD="$$DB_APP_PASSWORD" -i /init/init.sql
+      restart: "no"
+  
+  api:
+    build:
+      context: .
+      dockerfile: AdressrNET/Dockerfile
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      ConnectionStrings__Adressr: "Server=db,1433;Database=Adressr;User Id=adressr_app;Password=${DB_APP_PASSWORD};Integrated Security=False;TrustServerCertificate=True"  #Encrypt=True; at some point
+      Jwt__Issuer: ${JWT_ISSUER}
+      Jwt__Audience: ${JWT_AUDIENCE}
+      Jwt__Key: ${JWT_KEY}
+      Storage__UploadsPath: /data/uploads
+    ports:
+      - "52151:52151"
+    volumes:
+      - uploads:/data/uploads
+    restart: unless-stopped
+  
+  frontend:
+    build:
+      context: ./Adressr.ReactTS
+      args:
+        VITE_API_BASE_URL: ${API_PUBLIC_URL}
+        VITE_EXPERIENCES_PATH: ${VITE_EXPERIENCES_PATH}
+        VITE_TASKS_PATH: ${VITE_TASKS_PATH}
+        VITE_SKILLS_PATH: ${VITE_SKILLS_PATH}
+        VITE_PROFILE_PATH: ${VITE_PROFILE_PATH}
+        VITE_PREFERENCE_PATH: ${VITE_PREFERENCE_PATH}
+        VITE_MY_REGION: ${VITE_MY_REGION}
+    depends_on:
+      - api
+    ports:
+      - "4200:4200"
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  uploads:
