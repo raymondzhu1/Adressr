@@ -14,9 +14,12 @@ export function useAuthorizedGet<T>(path: string | null) {
 }
 
 export function usePublicGet<T>(path: string | null) {
+    const { token } = useAuth();
+    const isTokenAvailable = token ?? undefined;
+
     return useQuery({
         queryKey: ["public", path],
-        queryFn: ({ signal }) => get<T>(path!, undefined, signal),
+        queryFn: ({ signal }) => get<T>(path!, isTokenAvailable, signal),
         enabled: path !== null
     });
 }

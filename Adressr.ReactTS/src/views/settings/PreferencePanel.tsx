@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuthorizedMutation, useAuthorizedGet } from "../../auth/useAuthorizedGet";
 import type { PreferenceDTO, PreferenceRequest } from "../../types/User/user.types";
 import { FormToggle } from "../../components/FormToggle";
@@ -16,6 +16,15 @@ export function PreferencePanel() {
 
     const updatePreference = (variables: {preferenceRequest: PreferenceRequest}, token: string) => patch(`${PREFERENCE_PATH}`, variables.preferenceRequest, token);
     const updatePreferenceMutation = useAuthorizedMutation(updatePreference, [`${PREFERENCE_PATH}`]);
+
+    useEffect(() => {
+        if(!preferenceQuery.data){
+            return;
+        }
+
+        setDarkMode(preferenceQuery.data.darkMode);
+        setPrivateProfile(preferenceQuery.data.profilePrivate);
+    }, [preferenceQuery.data]);
 
     if(preferenceQuery.isLoading) {
         return(
