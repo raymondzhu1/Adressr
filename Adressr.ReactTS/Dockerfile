@@ -29,8 +29,13 @@ ENV VITE_MY_REGION=$VITE_MY_REGION
 #Build
 RUN npm run build
 
+#---------------------------------------------------------------------------------------------------------------------------------
 #Setup NGINX server
 FROM nginx/nginx-unprivileged:alpine
+
+#This is already done in the nginx-unpriviledged:alpine image, but putting it here to make it clear it runs as non-root user.
+USER 101
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 4200
