@@ -3,7 +3,7 @@ WORKDIR /app
 
 #Perform a clean install of dependencies
 COPY package.json package-lock.json ./
-run npm ci
+run npm ci --ignore-scripts
 
 #Copy project files.
 COPY . .
@@ -30,7 +30,7 @@ ENV VITE_MY_REGION=$VITE_MY_REGION
 RUN npm run build
 
 #Setup NGINX server
-FROM nginx:alpine
+FROM nginx/nginx-unprivileged:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 4200
